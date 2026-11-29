@@ -1,0 +1,81 @@
+/* VSF Attorneys concept — shared design tokens (website + staff app)
+ *
+ * Colour comes from the firm's own mark: the V|S hexagon in champagne gold on deep ink navy
+ * (Facebook cover, 25-year celebration). The rose clay is the accent from their current website,
+ * kept as a small warm note.
+ *
+ * Contrast (checked): champagne on ink 8.8:1, ink on paper 15.6:1, brass on paper 4.8:1,
+ * slate on paper 7.7:1, mist on ink 10.6:1.
+ */
+:root {
+  /* Colour */
+  --ink: #181b2e;          /* the firm's navy, sampled from their mark */
+  --ink-2: #1f2340;        /* raised navy surfaces */
+  --ink-3: #2a2f52;        /* lines and borders on navy */
+  --champagne: #cdb089;    /* the gold of the V|S logo, for use on navy */
+  --champagne-soft: #e7d6b8;
+  --brass: #84683e;        /* gold for text on light backgrounds (contrast) */
+  --rose: #b78777;         /* accent from their current website */
+  --rose-deep: #8f5f50;
+  --paper: #f4f5f8;        /* cool, navy-tinted white */
+  --white: #ffffff;
+  --slate: #474c66;        /* body text on paper */
+  --mist: #c9ccdb;         /* body text on navy */
+  --line: #dfe1ea;         /* hairlines on paper */
+  --ok: #2f6b4f;
+  --warn: #9a5b12;
+  --bad: #a23b3b;
+
+  /* Type */
+  --serif: "Libre Caslon Display", "Libre Caslon Text", "Big Caslon", "Iowan Old Style", Georgia, serif;
+  --sans: "Jost", "Futura", "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+
+  /* Type scale (perfect fourth, 1.333) */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.333rem;
+  --t-lg: 1.777rem;
+  --t-xl: 2.369rem;
+  --t-2xl: 3.157rem;
+  --t-3xl: clamp(2.6rem, 6.2vw, 5.6rem);
+
+  /* Space (8pt) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+
+  /* Shape: the hexagon is the only shape with a personality; everything else is square-cut
+     with a small radius so the hexagon stays the memorable thing. */
+  --r-1: 3px;
+  --r-2: 6px;
+  --hex: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  --hex-tall: polygon(50% 0, 97% 25%, 97% 75%, 50% 100%, 3% 75%, 3% 25%);
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  --t-fast: 180ms;
+  --t-mid: 420ms;
+
+  --wrap: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); font-size: var(--t-base); line-height: 1.6; color: var(--slate); background: var(--paper); font-weight: 400; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; border-radius: 2px; }
+.on-light :focus-visible, .light :focus-visible { outline-color: var(--brass); }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* The V|S monogram, drawn in SVG so it scales crisply. Swap for the firm's official logo files. */
+.mono { display: inline-block; color: var(--champagne); }
+.mono svg { width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

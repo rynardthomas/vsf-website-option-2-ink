@@ -1,0 +1,90 @@
+/* VSF full site — hero 1, "the gold hexagon": intro, 3D scroll story and its captions */
+
+/* ---------- Intro ---------- */
+.intro { position: fixed; inset: 0; z-index: 60; background: var(--ink); display: none; place-items: center; color: var(--champagne); }
+.js .intro { display: grid; }
+.intro-mark { width: 92px; }
+.intro.done { pointer-events: none; }
+.static-hero .intro { display: none; }
+
+/* ---------- Story ---------- */
+.story { position: relative; height: 760vh; background: var(--ink); }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vignette { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(120% 90% at 70% 45%, transparent 40%, rgba(16,18,31,0.72) 100%),
+  linear-gradient(90deg, rgba(24,27,46,0.86) 0%, rgba(24,27,46,0.5) 34%, transparent 62%),
+  linear-gradient(0deg, rgba(24,27,46,0.7) 0%, transparent 40%); }
+.stage-fallback { position: absolute; inset: 0; display: none; place-items: center; color: var(--champagne); opacity: 0.9; }
+.stage-fallback svg { width: min(36vw, 320px); margin-left: 34vw; }
+.no-webgl .stage-fallback { display: grid; }
+
+.cap { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
+.cap .wrap { pointer-events: auto; }
+.js .cap-years, .js .cap-practices { visibility: hidden; }
+
+/* Chapter 1 */
+.cap-hero { align-items: flex-end; padding-bottom: clamp(56px, 12vh, 132px); }
+.hero-title { font-size: clamp(3rem, 8.4vw, 7.6rem); line-height: 0.98; color: var(--white); letter-spacing: -0.015em; margin-bottom: 28px; max-width: 10ch; }
+.hero-title .line { overflow: hidden; padding-bottom: 0.06em; }
+.hero-lede { font-size: var(--t-md); line-height: 1.5; color: var(--mist); max-width: 46ch; margin-bottom: 36px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.scroll-hint { position: absolute; right: max(24px, calc((100vw - var(--wrap)) / 2)); bottom: 40px; display: flex; align-items: center; gap: 12px; color: var(--mist); font-size: var(--t-xs); letter-spacing: 0.08em; margin: 0; }
+.scroll-hint span { width: 1px; height: 44px; background: linear-gradient(var(--champagne), transparent); animation: hint 2.4s var(--ease) infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Chapter 2 */
+.cap-years { align-items: flex-end; padding-bottom: clamp(48px, 10vh, 110px); }
+.years-wrap { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 56px; align-items: end; }
+.years-kicker { grid-column: 1 / -1; color: var(--champagne); font-size: var(--t-sm); letter-spacing: 0.04em; margin-bottom: 4px; }
+.years-count { font-family: var(--serif); font-size: clamp(5rem, 17vw, 15rem); line-height: 0.85; color: var(--white); margin: 0; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; }
+.milestones { list-style: none; margin: 0; padding: 0 0 18px; position: relative; min-height: 7.5em; max-width: 36ch; }
+.milestones li { position: absolute; left: 0; right: 0; bottom: 18px; font-size: var(--t-md); line-height: 1.45; color: var(--mist); opacity: 0; text-shadow: 0 1px 18px rgba(24,27,46,0.9); }
+.milestones li { transition: opacity .5s, transform .6s var(--ease); transform: translateY(10px); }
+.milestones li.on { opacity: 1; transform: none; }
+.milestones li b { display: block; font-family: var(--serif); font-weight: 400; color: var(--champagne); font-size: var(--t-lg); margin-bottom: 6px; }
+@media (max-width: 760px) {
+  .years-wrap { grid-template-columns: 1fr; align-content: end; height: 100%; padding-bottom: 12vh; }
+  .milestones { min-height: 10.5em; }
+}
+
+/* Chapter 3 */
+.cap-practices { align-items: center; }
+.practices-title { color: var(--white); font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.04; margin-bottom: 36px; max-width: 16ch; }
+.practice-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 470px; }
+.practice-list li { border-left: 1px solid var(--ink-3); padding: 14px 0 14px 22px; transition: border-color var(--t-mid) var(--ease); }
+.practice-list a { text-decoration: none; display: grid; gap: 4px; }
+.practice-list .p-name { font-family: var(--serif); font-size: var(--t-lg); color: var(--mist); transition: color var(--t-mid) var(--ease); }
+.practice-list .p-line { font-size: var(--t-sm); color: var(--mist); opacity: 0.55; max-height: 0; overflow: hidden; transition: opacity var(--t-mid) var(--ease), max-height var(--t-mid) var(--ease); }
+.practice-list .p-more { font-size: var(--t-sm); color: var(--champagne); max-height: 0; overflow: hidden; opacity: 0; transition: opacity var(--t-mid) var(--ease), max-height var(--t-mid) var(--ease); }
+.practice-list li.active { border-left-color: var(--champagne); }
+.practice-list li.active .p-name { color: var(--white); }
+.practice-list li.active .p-line { opacity: 0.9; max-height: 4em; }
+.practice-list li.active .p-more { opacity: 1; max-height: 2em; }
+.practice-list a:hover .p-name, .practice-list a:focus-visible .p-name { color: var(--white); }
+
+.story-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(205,176,137,0.12); }
+.story-progress span { display: block; height: 100%; width: 100%; background: var(--champagne); transform: scaleX(0); transform-origin: left; }
+
+@media (max-width: 760px) {
+  .vignette { background: linear-gradient(180deg, rgba(24,27,46,0.1) 0%, rgba(24,27,46,0.35) 45%, rgba(24,27,46,0.92) 100%); }
+  .cap-practices { align-items: flex-end; padding-bottom: 100px; }
+  .practices-title { margin-bottom: 20px; }
+  .practice-list li { padding: 9px 0 9px 16px; }
+  .practice-list .p-name { font-size: var(--t-md); }
+  .scroll-hint { display: none; }
+  .hero-title { font-size: clamp(2.6rem, 12vw, 3.4rem); margin-bottom: 18px; }
+  .hero-lede { font-size: var(--t-base); margin-bottom: 24px; }
+  .hero-actions .btn-lg { min-height: 46px; padding: 10px 16px; font-size: var(--t-sm); }
+  .cap-hero { padding-bottom: 128px; }
+}
+
+/* Reduced motion, or no GSAP: the story becomes three ordinary sections over a still scene */
+.static-hero .story { height: auto; }
+.static-hero .stage { position: relative; height: auto; overflow: visible; }
+.static-hero #scene, .static-hero .stage-fallback { position: fixed; z-index: 0; }
+.static-hero .cap { position: relative; inset: auto; min-height: 100vh; visibility: visible; padding: 120px 0; z-index: 1; }
+.static-hero .milestones li { position: static; opacity: 1; transform: none; margin-bottom: 18px; }
+.static-hero .milestones { min-height: 0; }
+.static-hero .practice-list .p-line, .static-hero .practice-list .p-more { opacity: 0.9; max-height: none; }
+.static-hero .story-progress { display: none; }

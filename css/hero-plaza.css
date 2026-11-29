@@ -1,0 +1,17 @@
+/* VSF full site — hero 3, "the plaza" */
+
+/* ---------- Hero: the plaza ---------- */
+.plaza { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--ink); overflow: hidden; }
+#plaza-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plaza-shade { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(48% 36% at 50% 52%, rgba(24,27,46,0.62), rgba(24,27,46,0) 100%),
+  linear-gradient(180deg, rgba(24,27,46,0.75) 0%, rgba(24,27,46,0) 22%, rgba(24,27,46,0) 70%, rgba(24,27,46,0.8) 100%); }
+.no-webgl .plaza { background: radial-gradient(80% 70% at 50% 40%, var(--ink-3), var(--ink)); }
+.plaza-copy { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 24px; }
+.plaza-mark { width: 76px; height: auto; margin-bottom: 30px; filter: drop-shadow(0 6px 24px rgba(12,14,26,0.5)); }
+.plaza-copy h1 { display: grid; gap: 4px; color: var(--white); font-size: clamp(2.2rem, 5vw, 4.6rem); line-height: 1.06; text-shadow: 0 2px 30px rgba(12,14,26,0.55); }
+.plaza-copy h1 span:last-child { color: var(--champagne-soft); font-weight: 200; }
+.plaza-scroll { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); margin: 0; color: var(--mist); font-size: var(--t-xs); letter-spacing: 0.1em; }
+.plaza-scroll::after { content: ""; display: block; width: 1px; height: 38px; margin: 10px auto 0; background: linear-gradient(var(--champagne), transparent); animation: hint 2.4s var(--ease) infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+

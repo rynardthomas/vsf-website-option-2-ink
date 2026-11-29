@@ -1,0 +1,33 @@
+/* Urbanist for option A and the practice pages (same typeface as option B).
+ * Swaps the type tokens and tunes weights: light headings, regular body.
+ */
+.type-urbanist {
+  --serif: "Urbanist", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --sans: "Urbanist", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  letter-spacing: 0.005em;
+}
+.type-urbanist h1, .type-urbanist h2 { font-weight: 300; letter-spacing: -0.025em; }
+.type-urbanist h3 { font-weight: 500; letter-spacing: -0.005em; }
+.type-urbanist .site-header .brand-word { font-weight: 500; letter-spacing: 0.18em; }
+
+/* Option A home */
+.type-urbanist .hero-title { font-weight: 300; letter-spacing: -0.04em; line-height: 1; }
+.type-urbanist .years-count { font-weight: 200; letter-spacing: -0.05em; }
+.type-urbanist .milestones li b { font-weight: 500; }
+.type-urbanist .practices-title { font-weight: 300; letter-spacing: -0.03em; font-size: clamp(2rem, 3.6vw, 3.3rem); }
+.type-urbanist .practice-list .p-name { font-weight: 300; letter-spacing: -0.015em; }
+.type-urbanist .motto-line { font-weight: 200; letter-spacing: -0.035em; }
+
+/* Shared sections */
+.type-urbanist .director h3 { font-size: var(--t-lg); font-weight: 400; }
+.type-urbanist .portrait-initials { font-weight: 200; letter-spacing: 0.04em; }
+.type-urbanist .step-n { font-weight: 400; font-size: var(--t-base); }
+.type-urbanist .steps h3 { font-size: var(--t-md); }
+.type-urbanist .insight h3 { font-weight: 400; }
+.type-urbanist .form-done h3 { font-weight: 300; }
+.type-urbanist .light h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+
+/* Practice pages */
+.type-urbanist .practice-hero h1 { font-weight: 300; letter-spacing: -0.04em; }
+.type-urbanist .faq summary { font-weight: 400; }
+.type-urbanist .other-practices strong { font-weight: 400; }
