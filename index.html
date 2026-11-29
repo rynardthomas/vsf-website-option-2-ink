@@ -16,15 +16,15 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/type.css">
 <link rel="stylesheet" href="css/c.css">
-<link rel="stylesheet" href="css/hero-plaza.css">
+<link rel="stylesheet" href="css/hero-ink.css">
 </head>
 <body class="c-site type-urbanist">
 
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="concept-bar"><div class="wrap"><span><b>Concept</b> for Van der Merwe + Saayman-Fourie Attorneys by arise productions</span><span>Option 3: the plaza</span></div></div>
+<div class="concept-bar"><div class="wrap"><span><b>Concept</b> for Van der Merwe + Saayman-Fourie Attorneys by arise productions</span><span>Option 2: ink to signature</span></div></div>
 
-<header class="topbar">
+<header class="topbar on-light">
   <div class="wrap">
     <a class="topbar-brand" href="index.html" aria-label="Van der Merwe + Saayman-Fourie Attorneys, home">
       <img src="assets/brand/vsf-mark-gold.svg" alt="" width="46" height="53">
@@ -58,15 +58,50 @@
 
 <main id="main">
 
-<section class="plaza" id="plaza" aria-labelledby="hero-title">
-  <canvas id="plaza-canvas" aria-hidden="true"></canvas>
-  <div class="plaza-shade" aria-hidden="true"></div>
-  <div class="plaza-copy">
-    <img class="plaza-mark" src="assets/brand/vsf-mark-gold.svg" alt="" width="84" height="97">
-    <h1 id="hero-title"><span>Van der Merwe + Saayman-Fourie</span><span>Clear counsel since 1999</span></h1>
+<!-- The ink story: ink blooms on paper, gathers into the V|S mark, then floods the page navy -->
+<section class="ink-story" id="story" aria-label="About the firm">
+  <div class="ink-stage">
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <svg class="ink-mark" id="ink-mark" viewBox="0 0 120 138" fill="none" aria-hidden="true">
+      <path class="mark-hex" d="M60 3L117.16 36L117.16 102L60 135L2.84 102L2.84 36Z" stroke="currentColor" stroke-width="1.5"/>
+      <g class="mark-letters" stroke="currentColor" stroke-width="1.7" stroke-linecap="butt">
+        <path d="M19.2 55.49L29.94 80.49L40.68 55.49"/>
+        <path d="M72.06 40.46H61.14V98.91"/>
+        <path d="M97.85 59.84C96.17 56.94 93.27 56.26 90.52 56.26C86.09 56.26 83.58 58.62 83.58 62.13C83.58 65.95 86.71 67.47 90.52 69C94.95 70.75 97.92 72.66 97.92 76.78C97.92 80.9 94.64 83.19 90.37 83.19C86.86 83.19 84.19 81.67 82.81 79.15"/>
+      </g>
+    </svg>
+
+    <div class="ink-cap ink-hero" id="cap-hero">
+      <div class="wrap">
+        <h1 class="v2-title" id="hero-title">Clarity for every chapter of life and business.</h1>
+        <p class="v2-lede">Debt recovery, animal law, commercial law and family law. Experienced attorneys in Potchefstroom since 1999, working for clients across South Africa.</p>
+        <div class="hero-actions">
+          <a class="btn btn-ink btn-lg" href="#contact">Book a consultation</a>
+          <a class="btn btn-outline btn-lg" href="tel:+27182975103">Call 018 297 5103</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ink-cap ink-firm" id="cap-firm">
+      <div class="wrap">
+        <h2 class="v2-h2">Twenty-seven years of steady, personal counsel.</h2>
+        <dl class="firm-facts">
+          <div><dt>1999</dt><dd>Founded in Potchefstroom, as Liezel Swart, Van der Merwe &amp; Saayman Inc.</dd></div>
+          <div><dt>Three directors</dt><dd>Maryke van der Merwe, Marlize Fourie and Marelise Powell, close to every file.</dd></div>
+          <div><dt>Nationwide</dt><dd>Clients from farms, businesses and families across South Africa.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="ink-cap ink-motto" id="cap-motto">
+      <div class="wrap">
+        <p class="motto-v2">Consistency is the only currency.</p>
+        <p class="motto-v2-body">Honest advice about your chances, a clear quote before work starts, and an attorney who returns your calls.</p>
+      </div>
+    </div>
   </div>
-  <p class="plaza-scroll" aria-hidden="true">Scroll</p>
 </section>
+
 
 <section class="statement after-hero" aria-labelledby="statement-title">
   <div class="wrap statement-grid">
@@ -190,9 +225,8 @@
 <script src="assets/data.js"></script>
 <script src="assets/live.js"></script>
 <script src="js/content.js"></script>
-<script src="assets/vendor/three.min.js"></script>
-<script src="js/plaza.js"></script>
-<script src="js/hero-plaza.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/hero-ink.js"></script>
 <script src="js/core.js"></script>
 </body>
 </html>
