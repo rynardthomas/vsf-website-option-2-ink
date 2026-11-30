@@ -47,3 +47,15 @@
 
 .btn-outline { border-color: rgba(24, 27, 46, 0.3); color: var(--ink); background: transparent; }
 .btn-outline:hover { border-color: var(--ink); }
+
+/* ---------- Phones: the ink stays above the text (see placeMark in hero-ink.js) ---------- */
+@media (max-width: 760px) {
+  .ink-hero .hero-actions { display: none; }       /* the dock and the top bar already offer both */
+  .ink-hero { padding-bottom: 100px; }
+  .v2-lede { margin-bottom: 0; }
+  .v2-h2 { font-size: clamp(1.9rem, 8.4vw, 2.5rem); }
+  .firm-facts { margin-top: 16px; }
+  .firm-facts > div { padding: 9px 0; }
+  .firm-facts dd { font-size: var(--t-xs); line-height: 1.45; }
+  .motto-v2 { font-size: clamp(2.3rem, 11vw, 3rem); }
+}

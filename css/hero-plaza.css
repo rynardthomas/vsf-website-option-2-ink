@@ -15,3 +15,11 @@
 .plaza-scroll::after { content: ""; display: block; width: 1px; height: 38px; margin: 10px auto 0; background: linear-gradient(var(--champagne), transparent); animation: hint 2.4s var(--ease) infinite; transform-origin: top; }
 @keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
+
+/* Phones: a deeper shade behind the name, so the columns never compete with the text */
+@media (max-width: 760px) {
+  .plaza-shade { background:
+    radial-gradient(90% 34% at 50% 52%, rgba(24,27,46,0.82), rgba(24,27,46,0) 100%),
+    linear-gradient(180deg, rgba(24,27,46,0.8) 0%, rgba(24,27,46,0) 20%, rgba(24,27,46,0) 72%, rgba(24,27,46,0.85) 100%); }
+  .plaza-scroll { bottom: 92px; }
+}

@@ -88,3 +88,26 @@
 .static-hero .milestones { min-height: 0; }
 .static-hero .practice-list .p-line, .static-hero .practice-list .p-more { opacity: 0.9; max-height: none; }
 .static-hero .story-progress { display: none; }
+
+/* ---------- Phones: nothing sits behind text ----------
+   The 3D is fitted into the space above each caption (see fitPhone in hero-hexagon.js).
+   During the corridor the rings fill the screen, so the year caption gets a solid backdrop. */
+@media (max-width: 760px) {
+  .hero-actions { display: none; }                 /* the dock and the top bar already offer both */
+  .cap-hero { padding-bottom: 100px; }
+  .hero-title { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  .hero-lede { margin-bottom: 0; max-width: 34ch; }
+  .cap-years::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64%; pointer-events: none;
+    background: linear-gradient(180deg, rgba(24,27,46,0) 0%, rgba(24,27,46,0.9) 34%, rgba(24,27,46,0.97) 100%); }
+  .cap-years .wrap { position: relative; z-index: 1; }
+  .years-wrap { padding-bottom: 100px; height: auto; align-self: flex-end; }
+  .cap-years { align-items: flex-end; padding-bottom: 0; }
+  .years-count { font-size: clamp(4.4rem, 22vw, 6rem); }
+  .milestones { min-height: 8.6em; }
+  .milestones li { font-size: var(--t-base); }
+  .cap-practices { padding-bottom: 96px; }
+  .practices-title { font-size: clamp(1.8rem, 8vw, 2.3rem); margin-bottom: 14px; }
+  .practice-list li { padding: 7px 0 7px 14px; }
+  .practice-list .p-more { display: none; }
+  .practice-list li.active .p-line { max-height: 5em; }
+}

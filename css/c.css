@@ -168,7 +168,7 @@ body.menu-open { overflow: hidden; }
 .page-head .wrap { position: relative; z-index: 1; }
 .page-head h1 { font-size: clamp(3rem, 8vw, 7.4rem); line-height: 0.96; font-weight: 200; letter-spacing: -0.05em; color: var(--white); max-width: 12ch; margin-bottom: 28px; }
 .page-lede { font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.5; max-width: 44ch; color: var(--mist); margin: 0; }
-.page-hexes { position: absolute; right: -6vw; top: 50%; width: min(56vw, 760px); transform: translateY(-46%); color: var(--champagne); opacity: 0.5; pointer-events: none; }
+.page-hexes { position: absolute; right: -6vw; top: 58%; width: min(56vw, 760px); transform: translateY(-46%); color: var(--champagne); opacity: 0.5; pointer-events: none; }
 .page-hexes path { fill: none; stroke: currentColor; }
 .c-site .crumbs { font-size: var(--t-sm); margin-bottom: 28px; color: var(--mist); }
 .c-site .crumbs a { color: var(--champagne-soft); text-decoration: none; }
@@ -223,3 +223,41 @@ body.menu-open { overflow: hidden; }
 .tile-static:hover .tile-line { color: var(--slate); }
 .tile-static:hover .tile-kicker { color: var(--brass); }
 .sub-head { font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 300; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 40px; }
+
+/* ---------- Phones: tidy spacing, nothing overlapping ---------- */
+@media (max-width: 760px) {
+  .topbar .wrap { height: 72px; }
+  .topbar-brand { gap: 10px; }
+  .topbar-brand img { width: 36px; }
+  .topbar-word { font-size: 0.6rem; letter-spacing: 0.14em; }
+  .topbar-phone { padding: 8px 12px; font-size: 0.8rem; }
+  .page-hexes { display: none; }                   /* decorative only; on a phone it would sit behind the heading */
+  .page-head { padding: 140px 0 56px; }
+  .page-head h1 { font-size: clamp(2.6rem, 13vw, 3.6rem); margin-bottom: 18px; }
+  .band, .light, .statement, .field-gold, .insights-c { padding-top: 64px; padding-bottom: 72px; }
+  .directors .portrait { max-width: 230px; }
+  .director-grid { gap: 44px; }
+  .director h3 { font-size: var(--t-md); }
+  .help-c li { font-size: var(--t-base); padding: 14px 0; }
+  .practice-c .lead { margin-bottom: 40px; }
+  .tile { min-height: 0; padding: 26px 24px 24px; }
+  .tile-more { margin-top: 18px; }
+  .tile-hex { min-height: 280px; }
+  .big-head, .field-head h2 { font-size: clamp(2.8rem, 14vw, 3.8rem); }
+  .value p { font-size: var(--t-base); }
+  .values-art svg { max-width: 230px; }
+  .contact { padding: 64px 0 80px; }
+  .contact h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .site-footer { padding-top: 56px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .values-art svg { max-width: 170px; }
+  .value h3 { font-size: 1.8rem; margin-bottom: 10px; }
+}
+
+/* The concept bar floats over the top of the page (fixed height), so every hero fills the
+   screen exactly and nothing at the bottom of a hero slips under the dock. */
+.c-site .concept-bar { position: absolute; top: 0; left: 0; right: 0; height: 36px; z-index: 31; background: rgba(16,18,31,0.92); }
+.c-site .concept-bar .wrap { height: 36px; padding: 0; }
+.topbar { top: 36px; }
+.aside-c a.btn-gold { color: var(--ink); }
