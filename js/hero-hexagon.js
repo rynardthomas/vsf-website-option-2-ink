@@ -23,7 +23,9 @@ window.Hero = (function () {
       try { scene = Scene.create($("#scene"), { mobile, practices: VSF.practices }); } catch (err) { console.error(err); scene = null; }
     }
     if (!scene) document.documentElement.classList.add("no-webgl");
-    window.addEventListener("resize", () => scene && scene.resize());
+    const refit = () => { if (scene) { scene.resize(); if (mobile) fitPhone(); } };
+    window.addEventListener("resize", refit);
+    if (mobile && scene) { fitPhone(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitPhone); }
 
     if (still) {
       if (scene) { scene.renderStill(); scene.setActive(false); }
@@ -35,6 +37,20 @@ window.Hero = (function () {
     if (scene && "IntersectionObserver" in window) {
       new IntersectionObserver((es) => es.forEach((e) => scene.setActive(e.isIntersecting)), { rootMargin: "100px" }).observe($("#story"));
     }
+  }
+
+  /* Phones: give the 3D the free space above each caption, so it never sits behind text.
+     Measured in the stage's own pixels; captions are measured without their scroll offsets. */
+  function fitPhone() {
+    const story = $("#story"), top = $(".topbar");
+    const storyTop = story.getBoundingClientRect().top + window.scrollY;
+    const below = top ? top.offsetTop + top.offsetHeight - storyTop : 0;   // the top bar covers the stage at first
+    const capTop = (sel) => { const cap = $(sel); const wrap = cap.querySelector(".wrap"); return cap.offsetTop + wrap.offsetTop; };
+    const gap = 18;
+    scene.fitPhone({
+      hero: [Math.max(12, below + 10), capTop("#cap-hero") - gap],
+      honey: [14, capTop(".cap-practices") - gap],   // the top bar has scrolled away by the last chapter
+    });
   }
 
   /* The logo draws itself, the curtain lifts, the headline rises */

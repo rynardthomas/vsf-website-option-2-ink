@@ -206,8 +206,8 @@ window.Scene = (function () {
         { p: 0.29, pos: [fx, 0, 0.9], look: [fx, 0, -12], fov: 48, shift: 0 },
         { p: 0.34, pos: [fx, 0, -2.0], look: [mobile ? fx : fx - 2.4, mobile ? 0 : -1.5, -14], fov: 54, shift: mobile ? 0.22 : 0 },
         { p: 0.63, pos: [fx, 0, CORRIDOR_END + 1.2], look: [mobile ? fx : fx - 2.4, mobile ? 0 : -1.5, CORRIDOR_END - 12], fov: 54, shift: mobile ? 0.22 : 0 },
-        { p: 0.72, pos: [mobile ? hx : hx - 1.7, 0, HONEY_Z + (mobile ? 11.5 : 7.4)], look: [mobile ? hx : hx - 1.7, 0, HONEY_Z], fov: mobile ? 46 : 40, shift: mobile ? 0.3 : 0 },
-        { p: 1.00, pos: [mobile ? hx : hx - 1.5, mobile ? 0 : 0.12, HONEY_Z + (mobile ? 11.0 : 7.0)], look: [mobile ? hx : hx - 1.6, 0, HONEY_Z], fov: mobile ? 46 : 40, shift: mobile ? 0.3 : 0 },
+        { p: 0.72, pos: [mobile ? hx : hx - 1.7, 0, HONEY_Z + (mobile ? 8.2 : 7.4)], look: [mobile ? hx : hx - 1.7, 0, HONEY_Z], fov: mobile ? 46 : 40, shift: mobile ? 0.3 : 0 },
+        { p: 1.00, pos: [mobile ? hx : hx - 1.5, mobile ? 0 : 0.12, HONEY_Z + (mobile ? 7.8 : 7.0)], look: [mobile ? hx : hx - 1.6, 0, HONEY_Z], fov: mobile ? 46 : 40, shift: mobile ? 0.3 : 0 },
       ],
     };
   }
@@ -222,6 +222,7 @@ window.Scene = (function () {
       look: a.look.map((v, k) => mix(v, b.look[k], t)),
       fov: mix(a.fov, b.fov, t),
       shift: mix(a.shift, b.shift, t),
+      zoom: mix(a.zoom || 1, b.zoom || 1, t),
     };
   }
 
@@ -230,8 +231,8 @@ window.Scene = (function () {
   function create(canvas, opts) {
     const THREE = T();
     const mobile = !!opts.mobile;
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));   // sharp on phone screens too
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
 
@@ -365,8 +366,9 @@ window.Scene = (function () {
       camera.lookAt(look);
       // Lens shift (phones): lifts the picture into the top of the screen without moving the
       // camera off the corridor's axis, so the rings still line up behind the frame.
-      if (Math.abs(camera.fov - c.fov) > 0.01 || Math.abs(lensShift - c.shift) > 0.001) {
+      if (Math.abs(camera.fov - c.fov) > 0.01 || Math.abs(lensShift - c.shift) > 0.001 || Math.abs(camera.zoom - c.zoom) > 0.001) {
         camera.fov = c.fov;
+        camera.zoom = c.zoom;
         lensShift = c.shift;
         if (lensShift > 0.001) camera.setViewOffset(view.w, view.h, 0, view.h * lensShift, view.w, view.h); else camera.clearViewOffset();
         camera.updateProjectionMatrix();
@@ -383,6 +385,8 @@ window.Scene = (function () {
       lamp.position.set(camera.position.x + 0.4, camera.position.y + 0.5, camera.position.z - 2.5);
       lamp.intensity = 6 * smooth(range(p, 0.22, 0.32)) * (1 - smooth(range(p, 0.66, 0.74)));
       key.intensity = 1.6 + 1.2 * smooth(range(p, 0.68, 0.78));
+
+      corridor.visible = p < 0.7;   // the last rings would otherwise cross the practice captions
 
       // Practice tiles: the active one lifts and its edge lights up
       const tp = range(p, 0.72, 1);
@@ -423,7 +427,28 @@ window.Scene = (function () {
     renderer.render(scene, camera);
     raf = requestAnimationFrame(loop);
 
+    /**
+     * Phones: fit the hexagon (hero) and the honeycomb (practices) into the free space above
+     * their captions, so the 3D never sits behind text. Areas are [top, bottom] in canvas pixels.
+     * The lens shift moves the picture up or down; the zoom makes it fit the height.
+     */
+    function fitPhone(areas) {
+      if (!mobile) return;
+      const H = view.h;
+      const fit = ([top, bottom], objH, dist, fov) => {
+        const px = (objH / (2 * dist * Math.tan((fov * Math.PI) / 360))) * H;
+        return { shift: (H / 2 - (top + bottom) / 2) / H, zoom: Math.min(1.25, Math.max(0.35, ((bottom - top) * 0.88) / px)) };
+      };
+      const k = path.keys;
+      const heroFit = fit(areas.hero, 2 * FRAME_R * frameScale * 1.08, (k[0].pos[2] + k[1].pos[2]) / 2, k[0].fov);
+      const honeyFit = fit(areas.honey, 2 * (0.75 * TILE_R * 1.07 + TILE_R) * honey.scale.y * 1.08, (k[5].pos[2] + k[6].pos[2]) / 2 - HONEY_Z - 0.4, k[5].fov);
+      [0, 1].forEach((i) => Object.assign(k[i], heroFit));
+      [5, 6].forEach((i) => Object.assign(k[i], honeyFit));
+      lensShift = -1;
+    }
+
     return {
+      fitPhone,
       setProgress(v) { target = clamp01(v); },
       jump(v) { target = p = clamp01(v); },
       setActive(v) { active = !!v; last = performance.now(); },

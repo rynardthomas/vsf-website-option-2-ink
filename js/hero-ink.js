@@ -29,6 +29,7 @@ window.Hero = (function () {
     if (!ink) document.documentElement.classList.add("no-webgl");
     placeMark();
     window.addEventListener("resize", () => { placeMark(); if (ink) ink.resize(); });
+    if (document.fonts) document.fonts.ready.then(placeMark);
 
     if (still) {
       if (ink) { ink.renderStill({ bloom: 1, gather: 1, flood: 0 }); ink.setActive(false); }
@@ -42,17 +43,43 @@ window.Hero = (function () {
     }
   }
 
-  /* Where the mark sits, in units of screen height from the centre (y up) */
+  /* Where the ink and the mark sit, in units of screen height from the centre (y up).
+     Desktop: to the right of the text. Phones: in the free space above the captions, so the
+     ink never runs behind text: first above the headline, then (as it gathers) above the facts. */
+  const phoneLayout = { hero: null, mark: null };
+
   function placeMark() {
     const stage = $(".ink-stage");
     const W = stage.clientWidth, H = stage.clientHeight;
-    if (isPhone()) Object.assign(layout, { x: 0, y: 0.25, s: Math.min(0.15, (W / H) * 0.34) });
-    else Object.assign(layout, { x: Math.min(0.5, W / H / 2 - 0.36), y: 0.02, s: 0.27 });
-    if (ink) ink.setCenter(layout.x, layout.y, layout.s);
+    if (isPhone()) {
+      const story = $("#story"), top = $(".topbar");
+      const below = top ? top.offsetTop + top.offsetHeight - (story.getBoundingClientRect().top + window.scrollY) : 0;
+      const capTop = (sel) => { const cap = $(sel); return cap.offsetTop + cap.querySelector(".wrap").offsetTop; };
+      const area = (a, b, poolY) => {
+        const span = Math.max(40, b - a);
+        const s = Math.min(0.16, span / (2 * poolY * H));
+        return { x: 0, y: (H / 2 - (a + b) / 2) / H, s };
+      };
+      phoneLayout.hero = area(Math.max(12, below + 8), capTop("#cap-hero") - 16, 1.25);
+      phoneLayout.mark = area(18, capTop("#cap-firm") - 22, 1.05);
+      Object.assign(layout, phoneLayout.mark);
+    } else {
+      phoneLayout.hero = phoneLayout.mark = null;
+      Object.assign(layout, { x: Math.min(0.5, W / H / 2 - 0.36), y: 0.02, s: 0.27 });
+    }
+    setInkCenter(0);
     const mark = $("#ink-mark");
     const h = 2 * layout.s * H * (138 / 132);   // the hexagon spans 132 of the logo's 138 units
     const w = h * (120 / 138);
     Object.assign(mark.style, { width: w + "px", height: h + "px", left: W / 2 + layout.x * H - w / 2 + "px", top: H / 2 - layout.y * H - h / 2 + "px" });
+  }
+
+  // t: 0 = hero position, 1 = mark position (phones only; desktop keeps one position)
+  function setInkCenter(t) {
+    if (!ink) return;
+    if (!phoneLayout.hero) { ink.setCenter(layout.x, layout.y, layout.s); return; }
+    const a = phoneLayout.hero, b = phoneLayout.mark;
+    ink.setCenter(0, a.y + (b.y - a.y) * t, a.s + (b.s - a.s) * t);
   }
 
   function prepareMark() {
@@ -91,6 +118,7 @@ window.Hero = (function () {
       const gather = smooth(range(p, 0.15, 0.5));
       const flood = range(p, 0.64, 0.86);
       if (ink) ink.set({ gather, flood });
+      setInkCenter(smooth(range(p, 0.12, 0.32)));
       paths.forEach(({ p: path, len }, i) => {
         const t = i === 0 ? range(p, 0.36, 0.52) : range(p, 0.46 + i * 0.03, 0.56 + i * 0.03);
         path.style.strokeDashoffset = len * (1 - t);

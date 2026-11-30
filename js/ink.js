@@ -20,7 +20,7 @@ window.Ink = (function () {
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime, uBloom, uGather, uFlood, uScale;
-uniform vec2 uCenter, uMouse;
+uniform vec2 uCenter, uMouse, uPool;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -62,7 +62,7 @@ void main(){
   float cloud = fbm(cs * 2.2 + 3.2 * r);
 
   // The ink lives in a soft pool around the mark, growing with bloom
-  float pool = length(c / (uScale * vec2(1.85, 2.35))) + 0.45 * (r.x - 0.5);
+  float pool = length(c / (uScale * uPool)) + 0.45 * (r.x - 0.5);
   float body = smoothstep(1.05 * uBloom + 0.02, 0.1 * uBloom, pool);
   float inkCloud = smoothstep(0.27, 0.62, cloud) * body;
   inkCloud = pow(inkCloud, 0.8);
@@ -129,14 +129,16 @@ void main(){
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
     const U = {};
-    ["uRes", "uTime", "uBloom", "uGather", "uFlood", "uScale", "uCenter", "uMouse"].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+    ["uRes", "uTime", "uBloom", "uGather", "uFlood", "uScale", "uCenter", "uMouse", "uPool"].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
     // Ink is soft, so it is drawn at reduced resolution and scaled up by CSS
-    const quality = opts.mobile ? 0.45 : 0.6;
+    const quality = 0.6;   // the same sharpness on phones as on desktop
     const target = { bloom: 0, gather: 0, flood: 0 };
     const now = { bloom: 0, gather: 0, flood: 0 };
     const mouse = { x: 9, y: 9, sx: 9, sy: 9 }; // far away until the pointer moves
     let center = { x: 0.3, y: 0, s: 0.27 };
+    // How far the ink pool spreads around the mark: wide and short on phones, so it stays above the text
+    let pool = opts.mobile ? [2.6, 1.2] : [1.85, 2.35];
     let active = true, raf = 0, last = performance.now(), start = last;
 
     window.addEventListener("pointermove", (e) => {
@@ -163,6 +165,7 @@ void main(){
       gl.uniform1f(U.uScale, center.s);
       gl.uniform2f(U.uCenter, center.x, center.y);
       gl.uniform2f(U.uMouse, mouse.sx, mouse.sy);
+      gl.uniform2f(U.uPool, pool[0], pool[1]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
